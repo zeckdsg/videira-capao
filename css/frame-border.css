@@ -16,16 +16,17 @@
 .frame-border {
   position: relative;
   width: 100%;
-  border-radius: 2.25rem;
+  border-radius: 1.85rem;
   background: radial-gradient(ellipse at 50% 0%, #161b3d 0%, #0c0f24 58%, #080a18 100%);
   overflow: hidden;
-  padding: clamp(4.5rem, 8.5vw, 6.75rem) clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(3.5rem, 8.5vw, 6.75rem) clamp(1.35rem, 4vw, 3rem);
   text-align: center;
   color: #ffffff;
   cursor: pointer;
   isolation: isolate;
   box-shadow: 0 32px 80px -34px rgba(12, 15, 36, 0.55);
 }
+@media (min-width: 768px) { .frame-border { border-radius: 2.25rem; } }
 
 .frame-border-canvas {
   position: absolute;

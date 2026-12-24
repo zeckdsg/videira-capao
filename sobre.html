@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sobre Nós | Videira Capão</title>
   <meta name="description" content="Conheça os pastores Pr. Álvaro Maurício Piola e Pra. Carmen Dora e a visão da Videira Capão.">
   <meta property="og:title" content="Sobre Nós | Videira Capão">
@@ -15,17 +15,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
   <style>
-  .sobre-hero { padding: 8rem 0 5rem; display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 1024px) { .sobre-hero { grid-template-columns: 1fr 1fr; } }
-  .pastors-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .pastor-tile { position: relative; border-radius: 1.75rem; overflow: hidden; border: 3px solid hsl(var(--card)); box-shadow: 0 20px 45px -15px rgba(25,29,59,0.28); }
+  .sobre-hero { padding-block: 6.75rem 3.5rem; display: grid; gap: 2.5rem; align-items: center; }
+  .sobre-hero > *, .sobre-bottom > * { min-width: 0; }
+  @media (min-width: 1024px) { .sobre-hero { padding-block: 8.5rem 5rem; grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+  .pastors-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  @media (min-width: 640px) { .pastors-duo { gap: 1.1rem; } }
+  .pastor-tile { position: relative; border-radius: 1.35rem; overflow: hidden; border: 2.5px solid hsl(var(--card)); box-shadow: 0 20px 45px -15px rgba(25,29,59,0.24); display: block; }
+  @media (min-width: 640px) {
+    .pastor-tile { border-radius: 1.75rem; border-width: 3px; }
+    .pastor-tile-a { transform: translateY(-12px); }
+    .pastor-tile-b { transform: translateY(16px); }
+  }
   .pastor-tile img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; }
-  .pastor-tile-cap { position: absolute; inset-inline: 0; bottom: 0; padding: 1.1rem; background: linear-gradient(to top, rgba(25,29,59,0.9), transparent); color: #fff; }
-  .sobre-quote { padding: 5rem 0; background: hsl(var(--muted)/0.45); border-block: 1px solid hsl(var(--border)); text-align: center; }
-  .sobre-bottom { padding: 5.5rem 0; display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 768px) { .sobre-bottom { grid-template-columns: 1fr 1fr; } }
+  .pastor-tile-cap { position: absolute; inset-inline: 0; bottom: 0; padding: 0.85rem 0.8rem; background: linear-gradient(to top, rgba(25,29,59,0.92), rgba(25,29,59,0.25) 70%, transparent); color: #fff; }
+  @media (min-width: 640px) { .pastor-tile-cap { padding: 1.1rem; } }
+  .sobre-quote { padding-block: 3.75rem; background: hsl(var(--muted)/0.45); border-block: 1px solid hsl(var(--border)); text-align: center; }
+  @media (min-width: 768px) { .sobre-quote { padding-block: 5rem; } }
+  .sobre-bottom { padding-block: 3.75rem 4.5rem; display: grid; gap: 2.25rem; align-items: start; }
+  @media (min-width: 768px) { .sobre-bottom { padding-block: 5.5rem; grid-template-columns: 1fr 1fr; gap: 3rem; } }
 </style>
 </head>
 <body data-page="sobre">
@@ -39,8 +48,8 @@
 <header class="site-header">
   <div class="nav-pill">
     <a href="index.html" class="nav-logo" aria-label="Videira Capão, início">
-      <img src="assets/brand/capao-logo-claro.svg" alt="Videira Capão" class="logo-for-light" style="height:2.35rem;width:auto;" width="120" height="40">
-      <img src="assets/brand/capao-logo-escuro.svg" alt="Videira Capão" class="logo-for-dark" style="height:2.35rem;width:auto;" width="120" height="40">
+      <img src="assets/brand/capao-logo-claro.svg?v=2" alt="Videira Capão" class="logo-for-light" width="120" height="38">
+      <img src="assets/brand/capao-logo-escuro.svg?v=2" alt="Videira Capão" class="logo-for-dark" width="120" height="38">
     </a>
     <nav class="nav-links" aria-label="Navegação principal">
       <a href="sobre.html" class="nav-link active">Sobre</a>
@@ -85,12 +94,12 @@
       <div style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 1rem;border-radius:9999px;background:rgba(93,38,123,0.1);color:var(--videira-purple);font-size:0.85rem;font-weight:700;margin-bottom:1.5rem;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Nossos Pastores
       </div>
-      <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:1.5rem;">
+      <h1 style="font-size:clamp(2.05rem,5vw,3.4rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:1.5rem;">
         Uma vida dedicada ao<br><span class="text-gradient-brand">Reino de Deus</span>
       </h1>
-      <div style="display:flex;flex-direction:column;gap:1.15rem;font-size:1.06rem;color:hsl(var(--muted-foreground));line-height:1.72;">
+      <div style="display:flex;flex-direction:column;gap:1.15rem;font-size:1.02rem;color:hsl(var(--muted-foreground));line-height:1.72;">
         <p><strong style="color:hsl(var(--foreground));">Graça e paz!</strong> A <strong style="color:hsl(var(--foreground));">Videira Capão</strong> é pastoreada pelo <strong style="color:hsl(var(--foreground));">Pr. Álvaro Maurício Piola</strong> e pela <strong style="color:hsl(var(--foreground));">Pra. Carmen Dora</strong>.</p>
-        <blockquote style="margin:0.4rem 0;padding:0.75rem 0 0.75rem 1.4rem;border-left:4px solid var(--videira-blue);font-style:italic;color:hsl(var(--foreground));font-weight:600;font-size:1.18rem;">
+        <blockquote style="margin:0.4rem 0;padding:0.75rem 0 0.75rem 1.25rem;border-left:4px solid var(--videira-blue);font-style:italic;color:hsl(var(--foreground));font-weight:600;font-size:1.12rem;">
           "Nossa visão é edificar uma igreja de vencedores onde cada membro é um ministro."
         </blockquote>
         <p>Acreditamos em formar pessoas úteis nas mãos de Deus para crescer e multiplicar sua vida em outra pessoa, com o coração sempre disponível e voltado para o Senhor, servindo as famílias de Capão da Canoa e região.</p>
@@ -102,18 +111,18 @@
       <div class="animated-tooltip-block" data-animated-tooltip data-label="Pastores &amp; Liderança"></div>
     </div>
     <div class="pastors-duo" data-reveal>
-      <a href="https://www.instagram.com/alvaromauriciopiola/" target="_blank" rel="noopener noreferrer" class="pastor-tile" style="transform:translateY(-12px);">
+      <a href="https://www.instagram.com/alvaromauriciopiola/" target="_blank" rel="noopener noreferrer" class="pastor-tile pastor-tile-a">
         <img src="assets/sobre/pr-alvaro.webp" alt="Pr. Álvaro Maurício Piola" width="400" height="533">
         <div class="pastor-tile-cap">
-          <p style="font-weight:600;font-size:0.95rem;line-height:1.2;">Pr. Álvaro Maurício</p>
-          <p style="font-size:0.74rem;color:var(--videira-teal);">@alvaromauriciopiola</p>
+          <p style="font-weight:600;font-size:0.9rem;line-height:1.2;">Pr. Álvaro Maurício</p>
+          <p style="font-size:0.7rem;color:var(--videira-teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@alvaromauriciopiola</p>
         </div>
       </a>
-      <a href="https://www.instagram.com/pracarmendora/" target="_blank" rel="noopener noreferrer" class="pastor-tile" style="transform:translateY(16px);">
+      <a href="https://www.instagram.com/pracarmendora/" target="_blank" rel="noopener noreferrer" class="pastor-tile pastor-tile-b">
         <img src="assets/sobre/pra-carmen.webp" alt="Pra. Carmen Dora" width="400" height="533">
         <div class="pastor-tile-cap">
-          <p style="font-weight:600;font-size:0.95rem;line-height:1.2;">Pra. Carmen Dora</p>
-          <p style="font-size:0.74rem;color:var(--videira-teal);">@pracarmendora</p>
+          <p style="font-weight:600;font-size:0.9rem;line-height:1.2;">Pra. Carmen Dora</p>
+          <p style="font-size:0.7rem;color:var(--videira-teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@pracarmendora</p>
         </div>
       </a>
     </div>
@@ -122,7 +131,7 @@
   <section class="sobre-quote">
     <div class="container" style="max-width:54rem;" data-reveal>
       <div style="color:var(--videira-blue);opacity:0.4;margin-bottom:1rem;display:flex;justify-content:center;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div>
-      <h2 style="font-style:italic;font-weight:500;font-size:clamp(1.4rem,3.2vw,2.2rem);color:hsl(var(--muted-foreground));line-height:1.45;margin-bottom:1.1rem;">
+      <h2 style="font-style:italic;font-weight:500;font-size:clamp(1.3rem,3.2vw,2.2rem);color:hsl(var(--muted-foreground));line-height:1.45;margin-bottom:1.1rem;">
         "E dar-vos-ei pastores segundo o meu coração, os quais vos apascentarão com ciência e com inteligência."
       </h2>
       <p style="font-weight:600;color:var(--videira-purple);text-transform:uppercase;letter-spacing:0.18em;font-size:0.85rem;">Jeremias 3:15</p>
@@ -130,7 +139,7 @@
   </section>
 
   <section class="container sobre-bottom">
-    <div class="ui-card" style="padding:2.4rem;border-radius:1.75rem;" data-reveal>
+    <div class="ui-card" style="padding:clamp(1.5rem,4vw,2.4rem);border-radius:1.75rem;" data-reveal>
       <div style="color:var(--videira-teal);margin-bottom:1rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
       <h3 style="font-size:1.75rem;margin-bottom:0.9rem;">Visão e Expansão</h3>
       <p style="color:hsl(var(--muted-foreground));line-height:1.72;margin-bottom:1.1rem;">
@@ -160,8 +169,8 @@
     <div class="footer-grid">
       <div>
         <div class="footer-logo-lockup">
-          <img src="assets/brand/capao-logo-claro.svg" alt="Videira Capão" class="footer-logo logo-for-light" style="height:3.25rem;width:auto;" width="165" height="55" loading="lazy">
-          <img src="assets/brand/capao-logo-escuro.svg" alt="Videira Capão" class="footer-logo logo-for-dark" style="height:3.25rem;width:auto;" width="165" height="55" loading="lazy">
+          <img src="assets/brand/capao-logo-claro.svg?v=2" alt="Videira Capão" class="footer-logo logo-for-light" width="160" height="51" loading="lazy">
+          <img src="assets/brand/capao-logo-escuro.svg?v=2" alt="Videira Capão" class="footer-logo logo-for-dark" width="160" height="51" loading="lazy">
         </div>
         <p class="footer-tagline">Nosso encargo é edificar uma igreja de vencedores. Onde cada membro é um sacerdote e cada casa uma extensão da igreja. Conquistando assim nossa geração para Cristo através de células que se multiplicam.</p>
         <div class="footer-socials">

@@ -171,8 +171,14 @@
 .lenticular-ministries-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.25rem;
   align-items: start;
+}
+@media (max-width: 639px) {
+  .lenticular-ministries-grid .lenticular-card {
+    max-width: 22.5rem;
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 640px) {

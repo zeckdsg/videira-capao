@@ -327,10 +327,21 @@
 .rl-hero .f-bolt-a { width: clamp(46px, 5vw, 76px); left: 7%; bottom: 20%; --r0: 12deg; }
 .rl-hero .f-bolt-b { width: clamp(50px, 5.5vw, 86px); left: 18%; top: 20%; --r0: -16deg; }
 @media (max-width: 767px) {
-  .rl-hero .f-sphere { right: -4%; top: 8%; width: 82px; }
-  .rl-hero .f-bolt-a { left: 6%; bottom: 10%; }
-  .rl-hero .f-bolt-b { left: auto; right: 8%; top: 44%; }
-  .rl-hero .f-icosa { bottom: 4%; right: -5%; }
+  .rl-hero { padding: 6.75rem 0 5rem; }
+  .rl-hero-title { font-size: clamp(3.35rem, 15.5vw, 5.2rem); }
+  .rl-hero .f-torus { width: 175px; left: -14%; top: -8%; }
+  .rl-hero .f-sphere { right: -4%; top: 9%; width: 68px; }
+  .rl-hero .f-bolt-a { left: 4%; bottom: 7%; width: 42px; }
+  .rl-hero .f-bolt-b { left: auto; right: 4%; top: 21%; width: 42px; }
+  .rl-hero .f-icosa { bottom: 3%; right: -6%; width: 84px; }
+  .rl-photo-sticker { width: min(88%, 350px); transform: rotate(-2deg); box-shadow: 9px 9px 0 var(--rl-violet), 9px 9px 0 3px #000; }
+  .rl-about .f-bolt { width: 58px; right: -14px; top: 10%; }
+  .rl-stories { gap: 1.35rem 0.85rem; }
+  .rl-story-label { font-size: 0.84rem; }
+  .rl-id-card { padding: 2rem 1.45rem 1.85rem; box-shadow: 6px 6px 0 #fff; }
+  .rl-final { padding: 5.5rem 0 6rem; }
+  .rl-final .f-bolt-a { width: 56px; left: 4%; top: 5%; }
+  .rl-final .f-bolt-b { width: 52px; right: 4%; bottom: 6%; }
 }
 
 /* ─── 2. FITAS CRUZADAS (MARQUEE) ──────────────────────────────────────────── */

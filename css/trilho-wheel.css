@@ -4,14 +4,15 @@
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 .trilho-stage {
-  padding: 1.5rem 0 4.75rem;
+  padding-block: 1.5rem 4.5rem;
 }
 
 .trilho-layout {
   display: grid;
-  gap: 2.5rem;
+  gap: 2.25rem;
   align-items: center;
 }
+.trilho-layout > * { min-width: 0; }
 @media (min-width: 1024px) {
   .trilho-layout {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);

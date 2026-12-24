@@ -1,0 +1,323 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * TRILHO DO VENCEDOR — Roda Interativa 8 Etapas + Personagem Central ("VOCÊ")
+ * Light Editorial Videira Capão · GPU transform/opacity · prefers-reduced-motion
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.trilho-stage {
+  padding: 1.5rem 0 4.75rem;
+}
+
+.trilho-layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .trilho-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 3.5rem;
+  }
+}
+
+/* ─── RODA SVG ────────────────────────────────────────────────────────────── */
+.trilho-wheel-wrap {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trilho-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 28px 54px rgba(25, 29, 59, 0.14));
+}
+
+/* Fatias clicáveis */
+.trilho-slice {
+  cursor: pointer;
+  outline: none;
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), filter 240ms ease;
+}
+.trilho-slice .slice-scrim {
+  fill: rgba(14, 18, 40, 0.56);
+  transition: fill 240ms ease;
+}
+.trilho-slice .slice-img {
+  transition: opacity 240ms ease;
+}
+.trilho-slice .slice-border {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+}
+.trilho-slice .slice-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.12em;
+  pointer-events: none;
+  transition: fill 220ms ease;
+}
+.trilho-slice .slice-label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trilho-slice:hover .slice-scrim {
+    fill: rgba(25, 29, 59, 0.36);
+  }
+}
+.trilho-slice:focus-visible .slice-border {
+  stroke: var(--videira-teal);
+  stroke-width: 3.5;
+}
+.trilho-slice.is-active {
+  transform: scale(1.032);
+}
+.trilho-slice.is-active .slice-scrim {
+  fill: rgba(25, 29, 59, 0.24);
+}
+.trilho-slice.is-active .slice-num {
+  fill: #7ef2e2;
+}
+.trilho-slice.is-active .slice-border {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+/* Arco luminoso externo (igual ao destaque da imagem oficial) */
+.trilho-glow-arc {
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  transition: transform 560ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+/* ─── CENTRO "VOCÊ" + PERSONAGEM 3D-SHADED ────────────────────────────────── */
+.trilho-center-ring {
+  fill: #ffffff;
+  stroke: rgba(25, 29, 59, 0.08);
+  stroke-width: 2;
+}
+.trilho-center-inner {
+  fill: url(#trilhoCenterGrad);
+}
+.trilho-voce-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  fill: #191d3b;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.trilho-char-body {
+  animation: trilhoBreath 3.6s ease-in-out infinite;
+  transform-origin: 300px 318px;
+}
+@keyframes trilhoBreath {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.015); }
+}
+
+.trilho-char-head {
+  transform-origin: 300px 282px;
+  will-change: transform;
+}
+.trilho-char-face {
+  will-change: transform;
+}
+.trilho-eyelids {
+  transform-origin: 300px 276px;
+  animation: trilhoBlink 4.6s infinite;
+}
+@keyframes trilhoBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.08); }
+}
+
+.trilho-char-pointer {
+  transform-origin: 300px 300px;
+  transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+
+/* ─── PAINEL DE DETALHES DA ETAPA ATIVA ───────────────────────────────────── */
+.trilho-panel {
+  position: relative;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(25, 29, 59, 0.09);
+  background: #ffffff;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  box-shadow: 0 22px 54px -30px rgba(25, 29, 59, 0.16);
+}
+
+.trilho-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.trilho-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.9rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(84, 167, 221, 0.14);
+  color: var(--videira-navy);
+}
+
+.trilho-step-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+.trilho-panel-body {
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.trilho-panel-body.is-swapping {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.trilho-panel-title {
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--videira-navy);
+  margin-bottom: 0.55rem;
+}
+
+.trilho-panel-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--videira-purple);
+}
+
+.trilho-panel-desc {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 1.5rem;
+  min-height: 5.2rem;
+}
+
+.trilho-panel-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #141730;
+  margin-bottom: 1.5rem;
+}
+.trilho-panel-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Controles Anterior / Próxima + Dots */
+.trilho-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(25, 29, 59, 0.08);
+}
+
+.trilho-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.trilho-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  background: rgba(25, 29, 59, 0.16);
+  cursor: pointer;
+  transition: width 240ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease;
+}
+.trilho-dot.is-active {
+  width: 24px;
+  background: var(--videira-grad-h);
+}
+
+.trilho-nav-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+.trilho-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(25, 29, 59, 0.14);
+  background: #ffffff;
+  color: var(--videira-navy);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trilho-nav-btn:hover {
+    border-color: var(--videira-blue);
+    background: #f4f7fc;
+  }
+}
+.trilho-nav-btn:active {
+  transform: scale(0.94);
+}
+
+.trilho-hint {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.trilho-verse-block {
+  max-width: 42rem;
+  margin: 3.25rem auto 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trilho-char-body, .trilho-eyelids { animation: none !important; }
+  .trilho-slice, .trilho-glow-arc, .trilho-char-pointer, .trilho-panel-body { transition: none !important; }
+}

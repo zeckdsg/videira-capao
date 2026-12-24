@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre Nós | Videira Capão</title>
+  <meta name="description" content="Conheça os pastores Pr. Álvaro Maurício Piola e Pra. Carmen Dora e a visão da Videira Capão.">
+  <meta property="og:title" content="Sobre Nós | Videira Capão">
+  <meta property="og:description" content="Conheça os pastores Pr. Álvaro Maurício Piola e Pra. Carmen Dora e a visão da Videira Capão.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="assets/hero/hero-1.webp">
+  <meta name="theme-color" content="#191D3B">
+  <link rel="icon" href="assets/brand/logo-videira-uva.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=10">
+  <style>
+  .sobre-hero { padding: 8rem 0 5rem; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1024px) { .sobre-hero { grid-template-columns: 1fr 1fr; } }
+  .pastors-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pastor-tile { position: relative; border-radius: 1.75rem; overflow: hidden; border: 3px solid hsl(var(--card)); box-shadow: 0 20px 45px -15px rgba(25,29,59,0.28); }
+  .pastor-tile img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; }
+  .pastor-tile-cap { position: absolute; inset-inline: 0; bottom: 0; padding: 1.1rem; background: linear-gradient(to top, rgba(25,29,59,0.9), transparent); color: #fff; }
+  .sobre-quote { padding: 5rem 0; background: hsl(var(--muted)/0.45); border-block: 1px solid hsl(var(--border)); text-align: center; }
+  .sobre-bottom { padding: 5.5rem 0; display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 768px) { .sobre-bottom { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body data-page="sobre">
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-bg-base"></div>
+  <div class="ambient-blob-1"></div>
+  <div class="ambient-blob-2"></div>
+  <div class="ambient-grid"></div>
+</div>
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo" aria-label="Videira Capão, início">
+      <img src="assets/brand/capao-logo-claro.svg" alt="Videira Capão" class="logo-for-light" style="height:2.35rem;width:auto;" width="120" height="40">
+      <img src="assets/brand/capao-logo-escuro.svg" alt="Videira Capão" class="logo-for-dark" style="height:2.35rem;width:auto;" width="120" height="40">
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="sobre.html" class="nav-link active">Sobre</a>
+      <a href="kids.html" class="nav-link">Kids</a>
+      <a href="livres.html" class="nav-link">Jovens</a>
+      <a href="cursos.html" class="nav-link">Cursos</a>
+      <a href="encontro.html" class="nav-link">Encontro</a>
+      <a href="palavras.html" class="nav-link">Mensagens</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Visite-nos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+      </a>
+      <button type="button" class="icon-btn menu-toggle" data-menu-open aria-label="Abrir menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-backdrop" aria-hidden="true"></div>
+<aside class="mobile-drawer" aria-hidden="true" aria-label="Menu mobile">
+  <button type="button" class="mobile-drawer-close" data-menu-close aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <nav class="mobile-drawer-links">
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="kids.html">Kids</a>
+    <a href="livres.html">Jovens</a>
+    <a href="cursos.html">Cursos</a>
+    <a href="encontro.html">Encontro</a>
+    <a href="palavras.html">Mensagens</a>
+    <a href="blog.html">Blog</a>
+  </nav>
+  <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="mobile-drawer-cta">
+    Quero fazer uma visita <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+  </a>
+  <a href="design-system-videira-capao.html" class="mobile-drawer-member">Manual Visual &amp; Design System</a>
+</aside>
+<main id="conteudo">
+  <section class="container sobre-hero">
+    <div data-reveal>
+      <div style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 1rem;border-radius:9999px;background:rgba(93,38,123,0.1);color:var(--videira-purple);font-size:0.85rem;font-weight:700;margin-bottom:1.5rem;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Nossos Pastores
+      </div>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.4rem);font-weight:600;letter-spacing:-0.025em;line-height:1.1;margin-bottom:1.5rem;">
+        Uma vida dedicada ao<br><span class="text-gradient-brand">Reino de Deus</span>
+      </h1>
+      <div style="display:flex;flex-direction:column;gap:1.15rem;font-size:1.06rem;color:hsl(var(--muted-foreground));line-height:1.72;">
+        <p><strong style="color:hsl(var(--foreground));">Graça e paz!</strong> A <strong style="color:hsl(var(--foreground));">Videira Capão</strong> é pastoreada pelo <strong style="color:hsl(var(--foreground));">Pr. Álvaro Maurício Piola</strong> e pela <strong style="color:hsl(var(--foreground));">Pra. Carmen Dora</strong>.</p>
+        <blockquote style="margin:0.4rem 0;padding:0.75rem 0 0.75rem 1.4rem;border-left:4px solid var(--videira-blue);font-style:italic;color:hsl(var(--foreground));font-weight:600;font-size:1.18rem;">
+          "Nossa visão é edificar uma igreja de vencedores onde cada membro é um ministro."
+        </blockquote>
+        <p>Acreditamos em formar pessoas úteis nas mãos de Deus para crescer e multiplicar sua vida em outra pessoa, com o coração sempre disponível e voltado para o Senhor, servindo as famílias de Capão da Canoa e região.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.75rem;">
+        <a href="https://www.instagram.com/alvaromauriciopiola/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @alvaromauriciopiola</a>
+        <a href="https://www.instagram.com/pracarmendora/" target="_blank" rel="noopener noreferrer" class="btn-pill-outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @pracarmendora</a>
+      </div>
+      <div class="animated-tooltip-block" data-animated-tooltip data-label="Pastores &amp; Liderança"></div>
+    </div>
+    <div class="pastors-duo" data-reveal>
+      <a href="https://www.instagram.com/alvaromauriciopiola/" target="_blank" rel="noopener noreferrer" class="pastor-tile" style="transform:translateY(-12px);">
+        <img src="assets/sobre/pr-alvaro.webp" alt="Pr. Álvaro Maurício Piola" width="400" height="533">
+        <div class="pastor-tile-cap">
+          <p style="font-weight:600;font-size:0.95rem;line-height:1.2;">Pr. Álvaro Maurício</p>
+          <p style="font-size:0.74rem;color:var(--videira-teal);">@alvaromauriciopiola</p>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/pracarmendora/" target="_blank" rel="noopener noreferrer" class="pastor-tile" style="transform:translateY(16px);">
+        <img src="assets/sobre/pra-carmen.webp" alt="Pra. Carmen Dora" width="400" height="533">
+        <div class="pastor-tile-cap">
+          <p style="font-weight:600;font-size:0.95rem;line-height:1.2;">Pra. Carmen Dora</p>
+          <p style="font-size:0.74rem;color:var(--videira-teal);">@pracarmendora</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="sobre-quote">
+    <div class="container" style="max-width:54rem;" data-reveal>
+      <div style="color:var(--videira-blue);opacity:0.4;margin-bottom:1rem;display:flex;justify-content:center;"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></div>
+      <h2 style="font-style:italic;font-weight:500;font-size:clamp(1.4rem,3.2vw,2.2rem);color:hsl(var(--muted-foreground));line-height:1.45;margin-bottom:1.1rem;">
+        "E dar-vos-ei pastores segundo o meu coração, os quais vos apascentarão com ciência e com inteligência."
+      </h2>
+      <p style="font-weight:600;color:var(--videira-purple);text-transform:uppercase;letter-spacing:0.18em;font-size:0.85rem;">Jeremias 3:15</p>
+    </div>
+  </section>
+
+  <section class="container sobre-bottom">
+    <div class="ui-card" style="padding:2.4rem;border-radius:1.75rem;" data-reveal>
+      <div style="color:var(--videira-teal);margin-bottom:1rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <h3 style="font-size:1.75rem;margin-bottom:0.9rem;">Visão e Expansão</h3>
+      <p style="color:hsl(var(--muted-foreground));line-height:1.72;margin-bottom:1.1rem;">
+        Temos como alvo expandir o Reino de Deus através das <strong style="color:hsl(var(--foreground));">células nas casas</strong>, que são parte essencial em nossa visão como Igreja. Cremos verdadeiramente no sacerdócio de Cristo liberado sobre a vida de cada filho amado que Ele chamou e escolheu.
+      </p>
+      <p style="font-weight:700;">Estamos aqui para servir Capão da Canoa e edificar o Reino de Deus.</p>
+    </div>
+    <div data-reveal>
+      <h3 style="font-size:1.75rem;margin-bottom:0.65rem;">Faça parte desta família</h3>
+      <p style="color:hsl(var(--muted-foreground));margin-bottom:1.5rem;">Você não precisa caminhar sozinho. Temos um lugar preparado para você e sua família.</p>
+      <div style="display:flex;gap:1rem;padding:1rem;border-radius:1rem;background:hsl(var(--muted)/0.45);margin-bottom:1rem;">
+        <div style="width:42px;height:42px;border-radius:9999px;background:rgba(84,167,221,0.16);color:#2c7bb0;display:grid;place-items:center;flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <h4 style="font-size:1.08rem;">Endereço e Horário</h4>
+          <p style="font-size:0.9rem;color:hsl(var(--muted-foreground));margin-top:0.25rem;">Av. Central, 1349 · Capão da Canoa · RS</p>
+          <p style="font-size:0.9rem;color:hsl(var(--foreground));font-weight:700;margin-top:0.45rem;">Culto todos os domingos às 19h00</p>
+          <p style="font-size:0.82rem;color:hsl(var(--muted-foreground));margin-top:0.35rem;">Células em mais de 100 casas durante a semana.</p>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Av.+Central,+1349+-+Capao+da+Canoa+-+RS" target="_blank" rel="noopener noreferrer" class="btn-pill-primary">Abrir rota no Google Maps <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    </div>
+  </section>
+</main>
+<div class="site-footer-wrap">
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-lockup">
+          <img src="assets/brand/capao-logo-claro.svg" alt="Videira Capão" class="footer-logo logo-for-light" style="height:3.25rem;width:auto;" width="165" height="55" loading="lazy">
+          <img src="assets/brand/capao-logo-escuro.svg" alt="Videira Capão" class="footer-logo logo-for-dark" style="height:3.25rem;width:auto;" width="165" height="55" loading="lazy">
+        </div>
+        <p class="footer-tagline">Nosso encargo é edificar uma igreja de vencedores.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Videira Capão" class="footer-social-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="https://www.youtube.com/@igrejavideiracapaodacanoa" target="_blank" rel="noopener noreferrer" aria-label="YouTube Videira Capão" class="footer-social-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Igreja</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="palavras.html">Mensagens</a></li>
+          <li><a href="blog.html">Blog &amp; Notícias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Ministérios</h4>
+        <ul class="footer-links">
+          <li><a href="kids.html">Radicais Kids &amp; Juvenis</a></li>
+          <li><a href="livres.html">Radicais Livres</a></li>
+          <li><a href="encontro.html">Encontro com Deus</a></li>
+          <li><a href="cursos.html">Cursos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Contato</h4>
+        <ul class="footer-links">
+          <li>
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Central,+1349+-+Capao+da+Canoa+-+RS" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Av. Central, 1349<br>Capão da Canoa · RS</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <span>@videiracapao</span>
+            </a>
+          </li>
+          <li style="padding-top:0.35rem;font-size:0.85rem;opacity:0.72;">Culto todos os domingos às 19h00</li>
+        </ul>
+        <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-btn">
+          Falar pelo Instagram <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-watermark-stage" data-footer-wordmark aria-hidden="true">
+      <span class="footer-watermark-base">Videira Capão</span>
+      <span class="footer-watermark-glow">Videira Capão</span>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Videira Capão. Todos os direitos reservados.</p>
+      <a href="https://www.instagram.com/zeckdesign/" target="_blank" rel="noopener noreferrer" class="footer-credit">Built by <strong>@zeckdesign</strong></a>
+    </div>
+    <div class="footer-gradient-strip" aria-hidden="true"></div>
+  </footer>
+</div>
+<button type="button" class="scroll-top-btn" aria-label="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
+<script src="js/site-config.js?v=10"></script>
+<script src="js/site.js?v=8"></script>
+<script src="js/vendor/anime.umd.min.js"></script>
+<script src="js/premium-motion.js?v=3"></script>
+</body></html>

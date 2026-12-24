@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Videira Capão — Intro Portal Zoom (Só a Logo · Saída estilo landonorris.com)
+ * Anime.js v5.1.0 + Máscara SVG que abre e vem para frente revelando a Hero
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+body.vc-intro-active {
+  overflow: hidden;
+}
+
+.vc-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  will-change: opacity;
+}
+
+.vc-intro[hidden] {
+  display: none !important;
+}
+
+/* Fundo navy recortado por máscara SVG (abre um portal redondo vindo para frente) */
+.vc-intro-portal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Brilhos sutis oficiais sobre o fundo sólido (somem quando o portal abre) */
+.vc-intro-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(50% 50% at 30% 70%, rgba(76, 178, 112, 0.18) 0%, transparent 70%),
+    radial-gradient(50% 50% at 70% 30%, rgba(93, 38, 123, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Halo atrás da logo */
+.vc-intro-aura {
+  position: absolute;
+  width: min(62vw, 380px);
+  height: min(62vw, 380px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(84, 167, 221, 0.44) 0%, rgba(93, 38, 123, 0.22) 42%, rgba(76, 178, 112, 0.08) 65%, transparent 78%);
+  opacity: 0;
+  transform: scale(0.86);
+  filter: blur(26px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Palco central — exatamente no meio da tela */
+.vc-intro-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Logo oficial ampliada */
+.vc-intro-emblem {
+  width: clamp(136px, 24vw, 192px);
+  height: clamp(136px, 24vw, 192px);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.vc-intro-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.vc-intro-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1.75;
+}
+
+.vc-intro-ring-draw {
+  fill: none;
+  stroke: url(#vcIntroRingGrad);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(84, 167, 221, 0.48));
+}
+
+.vc-intro-uva-stroke {
+  fill: none;
+  stroke: url(#vcIntroGrapeStroke);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(77, 187, 183, 0.36));
+}
+
+.vc-intro-uva-fill {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Preparação da Hero (entra com leve zoom de pouso quando o portal atravessa) */
+body.vc-intro-prep .hero-home {
+  transform: scale(1.06);
+  transform-origin: center center;
+}
+
+.hero-home {
+  will-change: transform;
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .vc-intro-aura,
+  .vc-intro-glow {
+    display: none;
+  }
+  .vc-intro-uva-fill {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .vc-intro-uva-stroke {
+    opacity: 0;
+  }
+  body.vc-intro-prep .hero-home {
+    transform: none;
+  }
+}

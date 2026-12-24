@@ -1,0 +1,668 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * RADICAIS LIVRES CAPÃO — Identidade visual HolyFest 2027 / @radicaislivres.capao
+ * Paleta amostrada dos arquivos oficiais (logo HF, raio, torus, esfera, fundo):
+ *   Violeta elétrico  #4500FF  (contorno do logo) · #4203F0 (avatar Instagram)
+ *   Lima              #CDEE0B  (torus / esfera)
+ *   Amarelo raio      #FFE400 · Laranja #FF8A00 · Laranja swirl #FF820D/#FF9600
+ *   Lavanda 3D        #9B76F1 · #6A46C6
+ *   Tinta             #0C0F14  (fundo dark do Instagram)
+ * Tipografia: Anton (títulos sticker, condensada pesada) + Montserrat (texto)
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.rl-theme {
+  --rl-violet: #4500ff;
+  --rl-violet-2: #4203f0;
+  --rl-lime: #cdee0b;
+  --rl-yellow: #ffe400;
+  --rl-orange: #ff8a00;
+  --rl-orange-2: #ff9600;
+  --rl-lavender: #9b76f1;
+  --rl-lavender-2: #6a46c6;
+  --rl-ink: #0c0f14;
+  --rl-ink-2: #151922;
+  --rl-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --rl-font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  background: var(--rl-ink);
+  color: #fff;
+}
+
+/* Header / progress / CTAs gerais no tom RL */
+.rl-theme .scroll-progress-bar { background: linear-gradient(90deg, var(--rl-lime), var(--rl-yellow), var(--rl-orange)); }
+.rl-theme .nav-cta,
+.rl-theme .nav-pill.nav-transparent .nav-cta,
+.rl-theme.dark .nav-cta {
+  background: var(--rl-lime);
+  color: #000;
+  text-shadow: none;
+  box-shadow: 0 0 0 2px #000, 3px 3px 0 2px #000;
+}
+.rl-theme .footer-whatsapp-btn,
+.rl-theme.dark .footer-whatsapp-btn {
+  background: var(--rl-lime);
+  color: #000;
+  text-shadow: none;
+  box-shadow: 3px 3px 0 #000;
+  border: 2px solid #000;
+}
+.rl-theme .footer-gradient-strip { background: linear-gradient(90deg, var(--rl-violet), var(--rl-lavender), var(--rl-lime), var(--rl-yellow), var(--rl-orange)); }
+.rl-theme .scroll-top-btn { background: var(--rl-violet); border-color: var(--rl-lime); }
+
+/* ─── Tipografia sticker (igual ao lettering HOLY FEST / RLRS) ─────────────── */
+.rl-display {
+  font-family: var(--rl-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.88;
+}
+/* Branco com contorno preto + extrusão preta: para fundos violeta/laranja */
+.rl-sticker {
+  color: #fff;
+  -webkit-text-stroke: 0.035em #000;
+  paint-order: stroke fill;
+  text-shadow: 0.055em 0.055em 0 #000;
+}
+/* Branco com contorno preto + moldura e extrusão violeta (fiel ao logo HF) */
+.rl-sticker-violet {
+  color: #fff;
+  -webkit-text-stroke: 0.03em #000;
+  paint-order: stroke fill;
+  text-shadow:
+    0.045em 0 0 var(--rl-violet), -0.045em 0 0 var(--rl-violet),
+    0 0.045em 0 var(--rl-violet), 0 -0.045em 0 var(--rl-violet),
+    0.032em 0.032em 0 var(--rl-violet), -0.032em 0.032em 0 var(--rl-violet),
+    0.032em -0.032em 0 var(--rl-violet), -0.032em -0.032em 0 var(--rl-violet),
+    0.07em 0.07em 0 var(--rl-violet), 0.09em 0.09em 0 var(--rl-violet);
+}
+.rl-sticker-ink { color: #000; }
+
+.rl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.rl-eyebrow::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Textura halftone vintage oficial sobre qualquer superfície */
+.rl-halftone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url('../assets/livres/hf/textura-halftone.webp') center / cover no-repeat;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+
+/* ─── Botões neo-brutalistas (contorno preto + sombra sólida) ─────────────── */
+.rl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0.85rem 1.6rem;
+  border-radius: 9999px;
+  border: 2.5px solid #000;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 160ms var(--rl-ease-out), box-shadow 160ms var(--rl-ease-out), background-color 160ms ease;
+  cursor: pointer;
+}
+.rl-btn-lime { background: var(--rl-lime); color: #000; }
+.rl-btn-white { background: #fff; color: #000; }
+.rl-btn-ink { background: #000; color: #fff; border-color: #000; box-shadow: 4px 4px 0 var(--rl-lime); }
+.rl-btn-violet { background: var(--rl-violet); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .rl-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
+  .rl-btn-ink:hover { box-shadow: 6px 6px 0 var(--rl-lime); }
+}
+.rl-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
+.rl-btn-ink:active { box-shadow: 1px 1px 0 var(--rl-lime); }
+
+.rl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #000;
+}
+.rl-chip svg { flex-shrink: 0; }
+.rl-chip-lime { background: var(--rl-lime); }
+.rl-chip-ink { background: #000; color: #fff; box-shadow: 3px 3px 0 var(--rl-lime); }
+
+/* ─── Objetos 3D flutuantes (torus, esfera, icosaedro, raio) ──────────────── */
+.rl-float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+.rl-float > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: rlFloat var(--dur, 7s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.35));
+}
+@keyframes rlFloat {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r0, -4deg)); }
+  to   { transform: translate3d(0, var(--lift, -18px), 0) rotate(var(--r1, 6deg)); }
+}
+.rl-bolt > img { animation-name: rlZap; animation-duration: 2.8s; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+@keyframes rlZap {
+  0%, 70%, 100% { transform: rotate(var(--r0, -8deg)) scale(1); }
+  78% { transform: rotate(calc(var(--r0, -8deg) + 9deg)) scale(1.08); }
+  86% { transform: rotate(calc(var(--r0, -8deg) - 6deg)) scale(0.97); }
+}
+
+/* ─── 1. HERO VIOLETA ──────────────────────────────────────────────────────── */
+.rl-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 7.5rem 0 5.5rem;
+  background:
+    radial-gradient(60% 55% at 85% 15%, rgba(155, 118, 241, 0.42) 0%, transparent 70%),
+    radial-gradient(50% 50% at 10% 95%, rgba(205, 238, 11, 0.16) 0%, transparent 70%),
+    var(--rl-violet-2);
+}
+.rl-hero-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.rl-hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.6rem;
+}
+.rl-hero-kicker img { width: 54px; height: auto; }
+.rl-hero-kicker .rl-eyebrow { color: rgba(255, 255, 255, 0.9); }
+
+.rl-hero-title {
+  font-size: clamp(4.2rem, 15vw, 12.2rem);
+  transform: rotate(-3.5deg);
+  transform-origin: center;
+  margin: 0 0 0.3em;
+}
+.rl-hero-title .rl-line { display: block; }
+.rl-hero-title .rl-word { display: inline-block; will-change: transform; }
+.rl-hero-title .rl-capao-tag {
+  display: inline-block;
+  margin-left: 0.12em;
+  padding: 0.08em 0.22em 0.04em;
+  font-size: 0.34em;
+  vertical-align: 0.55em;
+  background: var(--rl-lime);
+  color: #000;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  border: 3px solid #000;
+  border-radius: 0.18em;
+  box-shadow: 4px 4px 0 #000;
+  transform: rotate(6deg);
+}
+
+.rl-hero-tagline {
+  font-family: var(--rl-font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--rl-lime);
+  margin-bottom: 1.25rem;
+}
+.rl-hero-bio {
+  max-width: 36rem;
+  margin-inline: auto;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+.rl-hero-bio a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rl-lime); text-underline-offset: 3px; }
+.rl-hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
+.rl-hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2rem; }
+
+/* Avatar circular do Instagram como "sticker" à direita */
+.rl-hero-badge {
+  position: relative;
+  justify-self: center;
+  width: min(420px, 78vw);
+  aspect-ratio: 1;
+}
+.rl-hero-badge-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--rl-violet);
+  border: 4px solid #000;
+  box-shadow: 10px 10px 0 #000;
+  display: grid;
+  place-items: center;
+}
+.rl-hero-badge-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/livres/hf/textura-halftone.webp') center / cover;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+.rl-hero-badge-type {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(5.5rem, 13vw, 9.5rem);
+  text-align: center;
+  transform: rotate(-6deg);
+  line-height: 0.82;
+}
+.rl-hero-badge-mao {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 20%;
+  transform: translate(-50%, -44%) rotate(-12deg);
+  filter: drop-shadow(3px 3px 0 #000);
+}
+.rl-hero-badge-ring {
+  position: absolute;
+  inset: -34px;
+  z-index: 4;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.rl-hero-badge-ring text {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  fill: #fff;
+  text-transform: uppercase;
+}
+.rl-hero-badge-ring svg { width: 100%; height: 100%; animation: rlSpin 26s linear infinite; }
+@keyframes rlSpin { to { transform: rotate(360deg); } }
+
+/* posicionamento dos objetos 3D na hero (moldura equilibrada nos lados) */
+.rl-hero .f-torus  { width: clamp(200px, 26vw, 400px); left: -8%; top: -14%; --r0: -14deg; --r1: -4deg; --dur: 8s; }
+.rl-hero .f-sphere { width: clamp(84px, 9vw, 140px); right: 7%; top: 14%; --r0: 0deg; --r1: 24deg; --dur: 6s; --delay: -2s; }
+.rl-hero .f-icosa  { width: clamp(110px, 12vw, 185px); right: 3%; bottom: 8%; --r0: -10deg; --r1: 12deg; --dur: 7.5s; --delay: -1s; }
+.rl-hero .f-bolt-a { width: clamp(46px, 5vw, 76px); left: 7%; bottom: 20%; --r0: 12deg; }
+.rl-hero .f-bolt-b { width: clamp(50px, 5.5vw, 86px); left: 18%; top: 20%; --r0: -16deg; }
+@media (max-width: 767px) {
+  .rl-hero .f-sphere { right: -4%; top: 8%; width: 82px; }
+  .rl-hero .f-bolt-a { left: 6%; bottom: 10%; }
+  .rl-hero .f-bolt-b { left: auto; right: 8%; top: 44%; }
+  .rl-hero .f-icosa { bottom: 4%; right: -5%; }
+}
+
+/* ─── 2. FITAS CRUZADAS (MARQUEE) ──────────────────────────────────────────── */
+.rl-tapes {
+  position: relative;
+  z-index: 4;
+  height: 150px;
+  margin-top: -64px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rl-tape {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  overflow: hidden;
+  border-block: 3px solid #000;
+  padding: 0.7rem 0;
+}
+.rl-tape-lime { top: 36px; background: var(--rl-lime); color: #000; transform: rotate(-3deg); z-index: 2; }
+.rl-tape-violet { top: 50px; background: #000; color: #fff; transform: rotate(2.4deg); z-index: 1; }
+.rl-tape-track {
+  display: flex;
+  width: max-content;
+  gap: 2.2rem;
+  animation: rlMarquee 28s linear infinite;
+}
+.rl-tape-violet .rl-tape-track { animation-direction: reverse; animation-duration: 34s; }
+.rl-tape-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  font-family: var(--rl-font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+}
+.rl-tape-star { color: var(--rl-violet); font-size: 0.9em; }
+.rl-tape-violet .rl-tape-star { color: var(--rl-lime); }
+@keyframes rlMarquee { to { transform: translateX(-50%); } }
+
+/* ─── 3. QUEM SOMOS (LIMA) ─────────────────────────────────────────────────── */
+.rl-about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--rl-lime);
+  color: #000;
+  padding: 6.5rem 0 7rem;
+}
+.rl-about::after { opacity: 0.22; }
+.rl-about-grid { position: relative; z-index: 2; display: grid; gap: 3.5rem; align-items: center; }
+@media (min-width: 900px) { .rl-about-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; } }
+
+.rl-photo-sticker {
+  position: relative;
+  width: min(100%, 460px);
+  justify-self: center;
+  padding: 12px 12px 54px;
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 12px 12px 0 var(--rl-violet), 12px 12px 0 3px #000;
+  transform: rotate(-3.5deg);
+}
+.rl-photo-sticker img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid #000; }
+.rl-photo-sticker figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 12px;
+  text-align: center;
+  font-family: var(--rl-font-display);
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.rl-photo-sticker .rl-tape-piece {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 120px;
+  height: 32px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(69, 0, 255, 0.85);
+  border: 2px solid #000;
+}
+.rl-about .f-bolt { width: 86px; right: -26px; top: 18%; --r0: 14deg; z-index: 3; }
+.rl-about .f-sphere { width: 120px; left: -40px; bottom: 8%; --r0: 0deg; --r1: -20deg; --dur: 6.5s; z-index: 3; }
+
+.rl-about-title { font-size: clamp(3.2rem, 8vw, 6.2rem); margin-bottom: 1.6rem; transform: rotate(-2deg); transform-origin: left; }
+.rl-about-title .rl-qmark { color: var(--rl-violet); -webkit-text-stroke: 0.03em #000; paint-order: stroke fill; }
+.rl-about-lead { font-size: 1.12rem; line-height: 1.7; font-weight: 500; max-width: 36rem; }
+.rl-about-lead strong { font-weight: 800; }
+.rl-leaders { display: grid; gap: 0.9rem; margin-top: 2rem; }
+@media (min-width: 560px) { .rl-leaders { grid-template-columns: 1fr 1fr; } }
+.rl-leader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 2.5px solid #000;
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 #000;
+  transition: transform 160ms var(--rl-ease-out), box-shadow 160ms var(--rl-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rl-leader:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #000; }
+}
+.rl-leader-avatar {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid #000;
+  display: grid; place-items: center;
+  font-family: var(--rl-font-display);
+  font-size: 1.25rem;
+  color: #fff;
+  background: var(--rl-violet);
+}
+.rl-leader:nth-child(2) .rl-leader-avatar { background: var(--rl-orange); color: #000; }
+.rl-leader-name { font-weight: 800; font-size: 0.98rem; line-height: 1.2; }
+.rl-leader-handle { font-size: 0.8rem; color: #3d3d3d; font-weight: 600; }
+
+.rl-quote {
+  margin-top: 2rem;
+  padding: 1.5rem 1.6rem;
+  background: #000;
+  color: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 6px 6px 0 var(--rl-violet);
+}
+.rl-quote .rl-eyebrow { color: var(--rl-lime); margin-bottom: 0.65rem; }
+.rl-quote p { font-size: 1.05rem; line-height: 1.6; font-weight: 600; }
+.rl-quote em { font-style: normal; color: var(--rl-lime); }
+
+/* ─── 4. DESTAQUES (STORIES DO INSTAGRAM) ──────────────────────────────────── */
+.rl-highlights { position: relative; background: var(--rl-ink); padding: 6.5rem 0; overflow: hidden; }
+.rl-section-head { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 3.25rem; }
+@media (min-width: 768px) { .rl-section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+.rl-section-title { font-size: clamp(2.8rem, 6.4vw, 5rem); }
+.rl-section-aside { max-width: 24rem; color: rgba(255, 255, 255, 0.68); line-height: 1.6; }
+.rl-highlights .rl-eyebrow { color: var(--rl-lime); margin-bottom: 0.9rem; }
+
+.rl-stories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 1.25rem;
+}
+@media (min-width: 900px) { .rl-stories { grid-template-columns: repeat(6, 1fr); } }
+.rl-story { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; text-align: center; }
+.rl-story-ring {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 156px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 6px;
+  background: #2a2e37;
+  transition: transform 220ms var(--rl-ease-out);
+}
+.rl-story-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--rl-lime), var(--rl-yellow), var(--rl-orange), var(--rl-violet), var(--rl-lavender), var(--rl-lime));
+  opacity: 0;
+  transition: opacity 220ms ease;
+  animation: rlSpin 3.2s linear infinite;
+  animation-play-state: paused;
+}
+.rl-story-disc {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--rl-ink);
+}
+.rl-story-disc > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rl-story-label { font-weight: 700; font-size: 0.92rem; color: #fff; letter-spacing: 0.01em; }
+@media (hover: hover) and (pointer: fine) {
+  .rl-story:hover .rl-story-ring { transform: scale(1.06) rotate(-3deg); }
+  .rl-story:hover .rl-story-ring::before { opacity: 1; animation-play-state: running; }
+}
+.rl-story:focus-visible .rl-story-ring::before { opacity: 1; }
+
+/* Texturas de cada destaque (fiéis aos stories do perfil) */
+.st-celulas {
+  background:
+    radial-gradient(70% 60% at 30% 25%, rgba(155, 118, 241, 0.9) 0%, transparent 60%),
+    radial-gradient(60% 70% at 75% 80%, rgba(42, 18, 140, 0.95) 0%, transparent 65%),
+    linear-gradient(135deg, #6a46c6, #3a1ba8);
+}
+.st-lime {
+  background:
+    radial-gradient(40% 30% at 30% 30%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+    radial-gradient(55% 40% at 70% 70%, rgba(160, 190, 0, 0.75) 0%, transparent 70%),
+    radial-gradient(35% 25% at 65% 25%, rgba(240, 255, 140, 0.8) 0%, transparent 70%),
+    var(--rl-lime);
+}
+.st-culto {
+  background:
+    linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, 0.55) 46%, rgba(255, 255, 255, 0.08) 54%, transparent 62%),
+    radial-gradient(80% 80% at 20% 20%, #5b2bff 0%, #3a00d9 70%);
+}
+.st-swirl { background: #ff8a00 url('../assets/livres/hf/swirl-orange.webp') center / 300% no-repeat; }
+.st-checker {
+  background-color: #4f35c8;
+  background-image:
+    linear-gradient(45deg, #745ae8 25%, transparent 25%),
+    linear-gradient(-45deg, #745ae8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #745ae8 75%),
+    linear-gradient(-45deg, transparent 75%, #745ae8 75%);
+  background-size: 36px 36px;
+  background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+  transform: rotate(-14deg) scale(1.3);
+}
+.st-halftone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/livres/hf/textura-halftone.webp') center / 260%;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+}
+
+/* ─── 5. HOLYFEST 2027 (LARANJA SWIRL) ─────────────────────────────────────── */
+.rl-holyfest {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 7rem 0 7.5rem;
+  background: var(--rl-orange-2) url('../assets/livres/hf/swirl-orange.webp') center / cover no-repeat;
+  color: #000;
+  text-align: center;
+}
+.rl-holyfest::after { opacity: 0.3; }
+.rl-holyfest-inner { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+.rl-holyfest .rl-eyebrow { color: #000; margin-bottom: 1.5rem; }
+.rl-holyfest-logo { width: min(860px, 92vw); height: auto; filter: drop-shadow(10px 12px 0 rgba(0, 0, 0, 0.85)); }
+.rl-holyfest-logo-v { display: none; width: min(360px, 78vw); }
+@media (max-width: 640px) {
+  .rl-holyfest-logo-h { display: none; }
+  .rl-holyfest-logo-v { display: block; }
+}
+.rl-holyfest-copy { max-width: 38rem; margin: 2.4rem auto 0; font-size: 1.1rem; font-weight: 600; line-height: 1.65; }
+.rl-holyfest-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2rem; }
+.rl-holyfest .f-torus  { width: clamp(200px, 24vw, 380px); right: -5%; top: 4%; --r0: 8deg; --r1: 18deg; --dur: 9s; }
+.rl-holyfest .f-sphere { width: clamp(110px, 12vw, 190px); left: 3%; top: 10%; --r0: -10deg; --r1: 14deg; --dur: 6s; }
+.rl-holyfest .f-icosa  { width: clamp(110px, 12vw, 180px); left: 7%; bottom: 6%; --r0: 6deg; --r1: -12deg; --dur: 8s; --delay: -3s; }
+.rl-holyfest .f-bolt-a { width: clamp(54px, 6vw, 90px); right: 14%; bottom: 12%; --r0: -12deg; }
+@media (max-width: 767px) {
+  .rl-holyfest .f-torus { top: -4%; right: -18%; }
+  .rl-holyfest .f-sphere { top: 2%; left: -6%; }
+  .rl-holyfest .f-icosa { bottom: 1%; left: -4%; }
+}
+
+/* ─── 6. IDENTIDADE (RADICAIS / LIVRES) ────────────────────────────────────── */
+.rl-identity { position: relative; background: var(--rl-ink); padding: 6.5rem 0; overflow: hidden; }
+.rl-identity .rl-eyebrow { color: var(--rl-lavender); margin-bottom: 0.9rem; }
+.rl-id-origin { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.55); }
+.rl-id-grid { display: grid; gap: 1.75rem; }
+@media (min-width: 800px) { .rl-id-grid { grid-template-columns: 1fr 1fr; gap: 2.25rem; } }
+.rl-id-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 2.6rem 2.2rem 2.4rem;
+  border: 3px solid #000;
+  border-radius: 1.75rem;
+  box-shadow: 8px 8px 0 #fff;
+  transition: transform 200ms var(--rl-ease-out), box-shadow 200ms var(--rl-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rl-id-card:hover { transform: translate(-3px, -3px) rotate(-0.6deg); box-shadow: 11px 11px 0 #fff; }
+}
+.rl-id-card h3 { font-size: clamp(3.4rem, 7vw, 5.4rem); margin-bottom: 1rem; }
+.rl-id-card p { position: relative; z-index: 2; font-size: 1.02rem; line-height: 1.65; font-weight: 500; max-width: 30rem; }
+.rl-id-bar { width: 4.5rem; height: 6px; border-radius: 3px; margin-bottom: 1.25rem; border: 2px solid #000; }
+.rl-id-radicais { background: var(--rl-violet-2); color: #fff; }
+.rl-id-radicais .rl-id-bar { background: var(--rl-lime); }
+.rl-id-radicais p { color: rgba(255, 255, 255, 0.9); }
+.rl-id-livres { background: var(--rl-lime); color: #000; }
+.rl-id-livres .rl-id-bar { background: var(--rl-violet); }
+.rl-id-card .rl-id-obj {
+  position: absolute;
+  z-index: 0;
+  right: -30px;
+  bottom: -36px;
+  width: 190px;
+  opacity: 0.95;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+/* ─── 7. CTA FINAL (XADREZ ONDULADO VIOLETA) ───────────────────────────────── */
+.rl-final {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 7rem 0 7.5rem;
+  background: #5b3fd0;
+  text-align: center;
+}
+.rl-checker-svg { position: absolute; inset: -10%; width: 120%; height: 120%; z-index: 0; }
+.rl-final::after { opacity: 0.3; }
+.rl-final-inner { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; }
+.rl-final-card {
+  background: var(--rl-violet-2);
+  border: 3px solid #000;
+  border-radius: 2rem;
+  box-shadow: 10px 10px 0 #000;
+  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.5rem, 5vw, 4rem);
+  max-width: 54rem;
+}
+.rl-final-kicker { font-family: var(--rl-font-display); font-size: clamp(1.3rem, 2.6vw, 1.9rem); color: var(--rl-lime); text-transform: uppercase; letter-spacing: 0.02em; }
+.rl-final-title { font-size: clamp(3.2rem, 9vw, 7.2rem); line-height: 1.04; margin: 0.65rem 0 1.45rem; transform: rotate(-2.5deg); }
+.rl-final-title .rl-num { color: var(--rl-lime); }
+.rl-final p { color: rgba(255, 255, 255, 0.9); font-size: 1.06rem; line-height: 1.65; max-width: 34rem; margin: 0 auto; }
+.rl-final-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2.1rem; }
+.rl-final .rl-bolt { z-index: 5; }
+.rl-final .f-bolt-a { width: 88px; left: max(4%, calc(50% - 29rem)); top: 10%; --r0: -14deg; }
+.rl-final .f-bolt-b { width: 76px; right: max(4%, calc(50% - 28.5rem)); bottom: 12%; --r0: 18deg; }
+
+/* ─── Reveal (o JS liga; sem JS tudo fica visível) ─────────────────────────── */
+.rl-js [data-rl-reveal] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-float > img, .rl-tape-track, .rl-hero-badge-ring svg, .rl-story-ring::before { animation: none !important; }
+  .rl-js [data-rl-reveal] { opacity: 1 !important; }
+}

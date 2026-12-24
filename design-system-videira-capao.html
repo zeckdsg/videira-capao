@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videira Capão | Design System Oficial</title>
+  <meta name="description" content="Design System oficial da Videira Capão baseado no Manual de Uso da Marca: Montserrat, Pantone 282 C (#191D3B) e degradê oficial.">
+  <meta property="og:title" content="Videira Capão | Design System Oficial">
+  <meta property="og:description" content="Cores, gradientes, tipografia Montserrat e tokens CSS extraídos diretamente do Manual de Marca da Igreja Videira.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#191D3B">
+  <link rel="icon" href="assets/brand/logo-videira-uva.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --border: #DCE2EE;
+      --navy: #191D3B; --purple: #5D267B; --blue: #54A7DD; --green: #4CB270; --teal: #4DBBB7;
+      --muted: #565C7A;
+      --grad: linear-gradient(135deg, #5D267B 0%, #54A7DD 50%, #4CB270 100%);
+      --grad-h: linear-gradient(90deg, #5D267B 0%, #54A7DD 50%, #4CB270 100%);
+      --font: 'Montserrat', system-ui, sans-serif;
+      --mono: 'Geist Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--navy); line-height: 1.6; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(25,29,59,0.96); color: #fff;
+      border-bottom: 3px solid transparent;
+      border-image: var(--grad-h) 1;
+      padding: 0.9rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 0.9rem; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.08em; }
+    .topbar-brand img { height: 32px; }
+    .topbar-cta { background: #fff; color: var(--navy); padding: 0.55rem 1.25rem; border-radius: 9999px; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+    .hero {
+      background: var(--navy); color: #fff; padding: 5rem 2rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.35;
+      background: radial-gradient(circle at 85% 25%, #5D267B, transparent 50%),
+                  radial-gradient(circle at 15% 85%, #4CB270, transparent 48%),
+                  radial-gradient(circle at 55% 65%, #54A7DD, transparent 45%);
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; position: relative; }
+    .hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 900; line-height: 1.02; margin-bottom: 1rem; }
+    .grad-text { background: linear-gradient(90deg, #4DBBB7, #54A7DD, #B377DC); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .sec { padding: 4rem 2rem; border-bottom: 1px solid var(--border); }
+    .sec-tag { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.14em; }
+    .sec h2 { font-size: 2rem; font-weight: 800; margin: 0.3rem 0 1.5rem; }
+    .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-radius: 18px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .swatch { padding: 1.8rem 1.2rem; cursor: pointer; color: #fff; }
+    .swatch strong { display: block; font-family: var(--mono); font-size: 1rem; }
+    .swatch span { font-size: 0.75rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.06em; }
+    .grad-bar { height: 72px; border-radius: 16px; background: var(--grad-h); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; letter-spacing: 0.08em; font-size: 0.85rem; }
+    .type-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 0.9rem; }
+    .code { background: var(--navy); color: #E2E8F0; border-radius: 16px; padding: 1.5rem; font-family: var(--mono); font-size: 0.85rem; overflow-x: auto; line-height: 1.75; }
+    .copy-btn { margin-top: 1rem; background: var(--grad-h); color: #fff; border: none; border-radius: 9999px; padding: 0.75rem 1.5rem; font-weight: 700; cursor: pointer; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: #fff; padding: 0.7rem 1.3rem; border-radius: 9999px; font-family: var(--mono); font-size: 0.8rem; opacity: 0; transition: opacity 0.2s; }
+    .toast.show { opacity: 1; }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .sub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; }
+    .sub-card img { display: block; height: 64px; max-width: 100%; margin: 0 auto 0.5rem; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="topbar-brand" style="color:#fff;text-decoration:none;" aria-label="Videira Capão, início">
+      <img src="assets/brand/capao-logo-cor.svg" alt="Logo Videira Capão" width="120" height="40" style="height:34px;width:auto;">
+      <span>· DESIGN SYSTEM</span>
+    </a>
+    <a href="index.html" class="topbar-cta">Abrir Site →</a>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p style="font-family:var(--mono);font-size:0.78rem;letter-spacing:0.18em;color:#4DBBB7;margin-bottom:1rem;">BASEADO NO MANUAL DE USO DA MARCA VIDEIRA</p>
+      <h1>MANUAL VISUAL <span class="grad-text">VIDEIRA CAPÃO</span></h1>
+      <p style="max-width:600px;color:rgba(255,255,255,0.82);font-weight:500;">
+        Paleta institucional (Pantone 282 C/U), degradê oficial Roxo → Azul → Verde, tipografia Montserrat e identidade dos ministérios R Kids, Radicais Juvenis e Radicais Livres.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="sec" id="cores">
+      <div class="wrap">
+        <span class="sec-tag">01 // Cores Oficiais</span>
+        <h2>Paleta Institucional Videira</h2>
+        <div class="strip">
+          <div class="swatch" style="background:#191D3B" onclick="cp('#191D3B')"><strong>#191D3B</strong><span>Navy · Pantone 282 C/U · RGB 25 29 59</span></div>
+          <div class="swatch" style="background:#5D267B" onclick="cp('#5D267B')"><strong>#5D267B</strong><span>Roxo Videira · 0% · CMYK 79/99/9/1</span></div>
+          <div class="swatch" style="background:#54A7DD" onclick="cp('#54A7DD')"><strong>#54A7DD</strong><span>Azul Céu · 50% · CMYK 65/20/0/0</span></div>
+          <div class="swatch" style="background:#4CB270" onclick="cp('#4CB270')"><strong>#4CB270</strong><span>Verde Vida · 100% · CMYK 69/0/70/0</span></div>
+          <div class="swatch" style="background:#4DBBB7" onclick="cp('#4DBBB7')"><strong>#4DBBB7</strong><span>Teal Folha · Símbolo</span></div>
+        </div>
+        <div class="grad-bar">linear-gradient(135deg, #5D267B 0%, #54A7DD 50%, #4CB270 100%)</div>
+      </div>
+    </section>
+
+    <section class="sec" id="tipografia">
+      <div class="wrap">
+        <span class="sec-tag">02 // Tipografia Oficial</span>
+        <h2>Família Montserrat</h2>
+        <div class="type-card"><strong style="font-size:2rem;font-weight:700;">Montserrat Bold: Títulos e peças publicitárias</strong></div>
+        <div class="type-card"><strong style="font-size:1.4rem;font-weight:700;font-style:italic;">Montserrat Bold Italic: Subtítulos e destaques</strong></div>
+        <div class="type-card"><p style="font-size:1.05rem;font-weight:500;">Montserrat Medium: Textos corridos, parágrafos e descrições institucionais.</p></div>
+        <div class="type-card"><p style="font-size:1.05rem;font-weight:500;font-style:italic;">Montserrat Medium Italic: Citações bíblicas e ênfases leves.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" id="ministerios">
+      <div class="wrap">
+        <span class="sec-tag">03 // Sub-Marcas Oficiais (Google Drive)</span>
+        <h2>Logos dos Ministérios</h2>
+        <div class="sub-grid">
+          <div class="sub-card"><img src="assets/brand/capao-logo-navy.svg" alt="Videira Capão Fundo Claro" width="192" height="64"><strong>Videira Capão (Fundo Claro)</strong><p style="font-size:0.78rem;color:var(--muted);">Navy #191D3B + degradê oficial</p></div>
+          <div class="sub-card" style="background:#191D3B;color:#fff;border-color:#262b54;"><img src="assets/brand/capao-logo-cor.svg" alt="Videira Capão Degradê" width="192" height="64"><strong>Videira Capão (Degradê)</strong><p style="font-size:0.78rem;color:#4DBBB7;">Para fundos escuros</p></div>
+          <div class="sub-card" style="background:#191D3B;color:#fff;border-color:#262b54;"><img src="assets/brand/capao-logo-branca.svg" alt="Videira Capão Branca" width="192" height="64"><strong>Videira Capão (Branca)</strong><p style="font-size:0.78rem;color:rgba(255,255,255,0.72);">Monocromática</p></div>
+          <div class="sub-card"><img src="assets/kids/logo-rkids.png" alt="R Kids" width="152" height="64"><strong>Radicais Kids</strong><p style="font-size:0.78rem;color:var(--muted);">#7B2282 · #FFC90E · #E6007E · #009CB4</p></div>
+          <div class="sub-card"><img src="assets/kids/logo-juvenis.png" alt="Radicais Juvenis" width="82" height="64"><strong>Radicais Juvenis</strong></div>
+          <div class="sub-card" style="background:#050505;color:#fff;border-color:#222;"><img src="assets/livres/logo-rl-mao.png" alt="Radicais Livres" width="64" height="64"><strong>Radicais Livres</strong><p style="font-size:0.78rem;color:#F9E71F;">#050505 · #F9E71F · #FFFFFF</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="tokens">
+      <div class="wrap">
+        <span class="sec-tag">04 // CSS Tokens</span>
+        <h2>Variáveis :root Prontas</h2>
+        <pre class="code" id="tok">:root {
+  --videira-navy:   #191D3B; /* Pantone 282 C/U | RGB 25, 29, 59 */
+  --videira-purple: #5D267B; /* CMYK 79 / 99 / 9 / 1 */
+  --videira-blue:   #54A7DD; /* CMYK 65 / 20 / 0 / 0 */
+  --videira-green:  #4CB270; /* CMYK 69 / 0 / 70 / 0 */
+  --videira-teal:   #4DBBB7; /* Folha do símbolo */
+  --videira-grad:   linear-gradient(135deg, #5D267B 0%, #54A7DD 50%, #4CB270 100%);
+  --font-display:   'Montserrat', system-ui, sans-serif;
+  --font-sans:      'Montserrat', system-ui, sans-serif;
+}</pre>
+        <button class="copy-btn" onclick="cp(document.getElementById('tok').innerText)">Copiar Tokens CSS</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copiado!</div>
+  <script>
+    function cp(t) {
+      navigator.clipboard.writeText(t).then(() => {
+        const el = document.getElementById('toast');
+        el.textContent = 'Copiado!';
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2000);
+      });
+    }
+  </script>
+</body>
+</html>

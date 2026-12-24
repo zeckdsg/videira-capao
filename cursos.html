@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos | Trilho do Vencedor | Videira Capão</title>
+  <meta name="description" content="Trilho do Vencedor: Célula, Encontro com Deus, Consolidação, Curso das Águas, Batismo, CME, CTL e Seminário na Videira Capão.">
+  <meta property="og:title" content="Cursos | Trilho do Vencedor | Videira Capão">
+  <meta property="og:description" content="Trilho do Vencedor: Célula, Encontro com Deus, Consolidação, Curso das Águas, Batismo, CME, CTL e Seminário na Videira Capão.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="assets/hero/hero-1.webp">
+  <meta name="theme-color" content="#191D3B">
+  <link rel="icon" href="assets/brand/logo-videira-uva.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=10">
+  <link rel="stylesheet" href="css/trilho-wheel.css?v=1">
+<style>
+  .formatura-section {
+    background: var(--surface-gray);
+    border-top: 1px solid rgba(25, 29, 59, 0.07);
+    border-bottom: 1px solid rgba(25, 29, 59, 0.07);
+    padding: 5rem 0;
+  }
+  .formatura-grid {
+    display: grid; gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .formatura-grid { grid-template-columns: repeat(12, 1fr); }
+    .fm-span-7 { grid-column: span 7; }
+    .fm-span-5 { grid-column: span 5; }
+    .fm-span-4 { grid-column: span 4; }
+    .fm-span-3 { grid-column: span 3; }
+    .fm-tall { grid-row: span 2; }
+  }
+  .formatura-tile {
+    margin: 0; border-radius: 1.35rem; overflow: hidden;
+    background: #141730; aspect-ratio: 3 / 2;
+    box-shadow: 0 14px 36px -22px rgba(25, 29, 59, 0.25);
+  }
+  .formatura-tile.fm-tall { aspect-ratio: auto; min-height: 280px; }
+  .formatura-tile img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .formatura-tile:hover img { transform: scale(1.04); }
+  }
+</style>
+</head>
+<body data-page="cursos">
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-bg-base"></div>
+  <div class="ambient-blob-1"></div>
+  <div class="ambient-blob-2"></div>
+  <div class="ambient-grid"></div>
+</div>
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-logo" aria-label="Videira Capão, início">
+      <img src="assets/brand/capao-logo-claro.svg" alt="Videira Capão" class="logo-for-light" style="height:2.35rem;width:auto;" width="120" height="40">
+      <img src="assets/brand/capao-logo-escuro.svg" alt="Videira Capão" class="logo-for-dark" style="height:2.35rem;width:auto;" width="120" height="40">
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="sobre.html" class="nav-link">Sobre</a>
+      <a href="kids.html" class="nav-link">Kids</a>
+      <a href="livres.html" class="nav-link">Jovens</a>
+      <a href="cursos.html" class="nav-link active">Cursos</a>
+      <a href="encontro.html" class="nav-link">Encontro</a>
+      <a href="palavras.html" class="nav-link">Mensagens</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Visite-nos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+      </a>
+      <button type="button" class="icon-btn menu-toggle" data-menu-open aria-label="Abrir menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-backdrop" aria-hidden="true"></div>
+<aside class="mobile-drawer" aria-hidden="true" aria-label="Menu mobile">
+  <button type="button" class="mobile-drawer-close" data-menu-close aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <nav class="mobile-drawer-links">
+    <a href="index.html">Início</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="kids.html">Kids</a>
+    <a href="livres.html">Jovens</a>
+    <a href="cursos.html">Cursos</a>
+    <a href="encontro.html">Encontro</a>
+    <a href="palavras.html">Mensagens</a>
+    <a href="blog.html">Blog</a>
+  </nav>
+  <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="mobile-drawer-cta">
+    Quero fazer uma visita <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+  </a>
+  <a href="design-system-videira-capao.html" class="mobile-drawer-member">Manual Visual &amp; Design System</a>
+</aside>
+<main id="conteudo">
+  <section class="container" style="padding:8rem 1.25rem 1.5rem;text-align:center;">
+    <span style="display:inline-block;margin-bottom:1rem;padding:0.35rem 1rem;border-radius:9999px;background:rgba(84,167,221,0.14);color:var(--videira-purple);font-size:0.85rem;font-weight:600;">Trilho do Vencedor</span>
+    <h1 style="font-size:clamp(2.3rem,5.5vw,3.8rem);font-weight:600;letter-spacing:-0.025em;line-height:1.08;margin-bottom:1rem;">Sua jornada de <span class="text-gradient-brand">Crescimento</span><br>começa aqui</h1>
+    <p style="font-size:1.08rem;color:hsl(var(--muted-foreground));max-width:42rem;margin:0 auto;">Na Videira, acreditamos que todo crente é um ministro. Passe o mouse ou clique em cada etapa do círculo para acompanhar o caminho do vencedor.</p>
+  </section>
+
+  <section class="container trilho-stage">
+    <div class="trilho-layout">
+      <div>
+        <div id="trilho-wheel-mount" class="trilho-wheel-wrap"></div>
+        <p class="trilho-hint">Clique ou passe o mouse sobre qualquer etapa da roda</p>
+      </div>
+
+      <aside class="trilho-panel" aria-live="polite">
+        <div class="trilho-panel-top">
+          <span id="trilho-step-badge" class="trilho-step-badge">Passo 01</span>
+          <span id="trilho-step-count" class="trilho-step-count">01 / 08</span>
+        </div>
+        <div id="trilho-panel-body" class="trilho-panel-body">
+          <div class="trilho-panel-thumb">
+            <img id="trilho-panel-img" src="assets/hero/hero-5.webp" alt="Célula · Trilho do Vencedor" width="640" height="360">
+          </div>
+          <h2 id="trilho-panel-title" class="trilho-panel-title">Célula</h2>
+          <div id="trilho-panel-meta" class="trilho-panel-meta">Encontros semanais nas casas</div>
+          <p id="trilho-panel-desc" class="trilho-panel-desc"></p>
+        </div>
+        <div class="trilho-nav-row">
+          <div id="trilho-dots" class="trilho-dots" aria-label="Navegação das etapas"></div>
+          <div class="trilho-nav-btns">
+            <button type="button" id="trilho-prev" class="trilho-nav-btn" aria-label="Etapa anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+            <button type="button" id="trilho-next" class="trilho-nav-btn" aria-label="Próxima etapa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="trilho-verse-block">
+      <p style="margin:0 auto 1.75rem;font-style:italic;color:hsl(var(--muted-foreground));font-size:0.98rem;line-height:1.65;">
+        "Ao que vencer lhe concederei que se assente comigo no meu trono; assim como eu venci, e me assentei com meu Pai no seu trono."
+        <span style="display:block;margin-top:0.45rem;font-style:normal;font-weight:600;color:var(--videira-purple);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;">Apocalipse 3:21</span>
+      </p>
+      <a href="https://forms.gle/SEDtRjFY2jKLPEKq8" target="_blank" rel="noopener noreferrer" class="btn-pill-primary">Inscreva-se na próxima turma <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+    </div>
+  </section>
+
+  <section class="formatura-section">
+    <div class="container">
+      <div class="section-header-split" style="margin-bottom:2.25rem;">
+        <div>
+          <div class="section-eyebrow"><span class="eyebrow-num">24.11.26</span><span class="eyebrow-line"></span>Formatura</div>
+          <h2 class="section-heading">Registro da Última Formatura <span class="text-muted-soft">CME e CTL</span></h2>
+        </div>
+        <p class="section-aside">Celebrando cada vida formada no CME e CTL na Videira Capão.</p>
+      </div>
+      <div class="formatura-grid">
+        <figure class="formatura-tile fm-span-7" data-reveal>
+          <img src="assets/cursos/formatura-turma-confete.webp" alt="Formatura CME e CTL com confete na Videira Capão" width="1280" height="853" loading="lazy">
+        </figure>
+        <figure class="formatura-tile fm-span-5 fm-tall" data-reveal>
+          <img src="assets/cursos/formatura-momento.webp" alt="Momento especial no palco durante a formatura" width="900" height="1350" style="object-position:center 20%;" loading="lazy">
+        </figure>
+        <figure class="formatura-tile fm-span-4" data-reveal>
+          <img src="assets/cursos/formatura-turma-palco.webp" alt="Turma reunida no palco na formatura CME e CTL" width="1280" height="853" loading="lazy">
+        </figure>
+        <figure class="formatura-tile fm-span-3" data-reveal>
+          <img src="assets/cursos/formatura-formei.webp" alt="Cenário Formei no palco da Videira Capão" width="1000" height="667" loading="lazy">
+        </figure>
+      </div>
+      <div style="text-align:center;margin-top:2.75rem;">
+        <a href="https://drive.google.com/drive/folders/1LffrUF5U1VqQFPD6nwtX-jZNK6g7WD0i" target="_blank" rel="noopener noreferrer" class="btn-pill-primary">
+          Ver mais registros no Drive <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="site-footer-wrap">
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-lockup">
+          <img src="assets/brand/capao-logo-claro.svg" alt="Videira Capão" class="footer-logo logo-for-light" style="height:3.25rem;width:auto;" width="165" height="55" loading="lazy">
+          <img src="assets/brand/capao-logo-escuro.svg" alt="Videira Capão" class="footer-logo logo-for-dark" style="height:3.25rem;width:auto;" width="165" height="55" loading="lazy">
+        </div>
+        <p class="footer-tagline">Nosso encargo é edificar uma igreja de vencedores.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Videira Capão" class="footer-social-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="https://www.youtube.com/@igrejavideiracapaodacanoa" target="_blank" rel="noopener noreferrer" aria-label="YouTube Videira Capão" class="footer-social-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Igreja</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="palavras.html">Mensagens</a></li>
+          <li><a href="blog.html">Blog &amp; Notícias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Ministérios</h4>
+        <ul class="footer-links">
+          <li><a href="kids.html">Radicais Kids &amp; Juvenis</a></li>
+          <li><a href="livres.html">Radicais Livres</a></li>
+          <li><a href="encontro.html">Encontro com Deus</a></li>
+          <li><a href="cursos.html">Cursos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-col-title">Contato</h4>
+        <ul class="footer-links">
+          <li>
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Central,+1349+-+Capao+da+Canoa+-+RS" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Av. Central, 1349<br>Capão da Canoa · RS</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <span>@videiracapao</span>
+            </a>
+          </li>
+          <li style="padding-top:0.35rem;font-size:0.85rem;opacity:0.72;">Culto todos os domingos às 19h00</li>
+        </ul>
+        <a href="https://www.instagram.com/videiracapao/" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-btn">
+          Falar pelo Instagram <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-watermark-stage" data-footer-wordmark aria-hidden="true">
+      <span class="footer-watermark-base">Videira Capão</span>
+      <span class="footer-watermark-glow">Videira Capão</span>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Videira Capão. Todos os direitos reservados.</p>
+      <a href="https://www.instagram.com/zeckdesign/" target="_blank" rel="noopener noreferrer" class="footer-credit">Built by <strong>@zeckdesign</strong></a>
+    </div>
+    <div class="footer-gradient-strip" aria-hidden="true"></div>
+  </footer>
+</div>
+<button type="button" class="scroll-top-btn" aria-label="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
+<script src="js/site-config.js?v=10"></script>
+<script src="js/site.js?v=8"></script>
+<script src="js/vendor/anime.umd.min.js"></script>
+<script src="js/premium-motion.js?v=3"></script>
+<script src="js/trilho-wheel.js?v=2"></script>
+</body></html>

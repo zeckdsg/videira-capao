@@ -72,12 +72,12 @@ float fbm(vec2 p) {
   return v;
 }
 
-// Paleta oficial Videira Capão em ciclo suave
+// Paleta oficial Videira Capão luminosa para fundo dark
 vec3 videiraPalette(float t) {
-  vec3 cGreen  = vec3(0.298, 0.698, 0.439); // #4CB270
-  vec3 cTeal   = vec3(0.302, 0.733, 0.718); // #4DBBB7
-  vec3 cBlue   = vec3(0.329, 0.655, 0.867); // #54A7DD
-  vec3 cPurple = vec3(0.475, 0.220, 0.640); // Roxo Videira luminoso
+  vec3 cGreen  = vec3(0.32, 0.78, 0.49); // #4CB270 luminoso
+  vec3 cTeal   = vec3(0.31, 0.82, 0.78); // #4DBBB7 luminoso
+  vec3 cBlue   = vec3(0.35, 0.72, 0.94); // #54A7DD luminoso
+  vec3 cPurple = vec3(0.62, 0.34, 0.88); // Roxo Videira luminoso no dark
   float x = fract(t) * 4.0;
   if (x < 1.0) return mix(cGreen, cTeal, smoothstep(0.0, 1.0, x));
   if (x < 2.0) return mix(cTeal, cBlue, smoothstep(0.0, 1.0, x - 1.0));
@@ -144,27 +144,27 @@ void main() {
 
   float distIn = max(-d, 0.0);
 
-  // Camadas de luz: linha nítida + brilho médio + inner glow suave (ajustado para fundo claro)
-  float crispLine = exp(-pow(abs(d) / max(1.2, uLineW), 1.55));
-  float tightGlow = exp(-distIn / (16.0 + flow1 * 8.0)) * 0.42;
-  float midGlow   = exp(-distIn / (56.0 + flow2 * 24.0)) * 0.22;
-  float innerWash = exp(-distIn / 140.0) * 0.10;
+  // Camadas de luz: linha nítida + brilho médio + inner glow atmosférico no fundo dark
+  float crispLine = exp(-pow(abs(d) / max(1.3, uLineW), 1.45));
+  float tightGlow = exp(-distIn / (18.0 + flow1 * 10.0)) * 0.56;
+  float midGlow   = exp(-distIn / (68.0 + flow2 * 28.0)) * 0.28;
+  float innerWash = exp(-distIn / 170.0) * 0.12;
 
   float totalEnergy = (energy + ptrBoost + pulseBoost) * drawEdge;
   float alphaRaw =
-      crispLine * (0.95 + pulseBoost * 0.55 + ptrBoost * 0.35) * drawEdge
-    + tightGlow * totalEnergy * 0.72
-    + midGlow * (0.65 + 0.45 * flow1 + pulseBoost * 0.6) * smoothstep(0.15, 1.0, uIntro)
+      crispLine * (1.0 + pulseBoost * 0.65 + ptrBoost * 0.4) * drawEdge
+    + tightGlow * totalEnergy * 0.82
+    + midGlow * (0.72 + 0.45 * flow1 + pulseBoost * 0.65) * smoothstep(0.15, 1.0, uIntro)
     + innerWash * smoothstep(0.25, 1.0, uIntro);
 
-  vec3 finalCol = mix(col, hotWhite, clamp(crispLine * (0.18 * flow2 + 0.42 * pulseBoost + 0.65 * introTip), 0.0, 0.72));
+  vec3 finalCol = mix(col, hotWhite, clamp(crispLine * (0.34 + 0.26 * flow2 + 0.48 * pulseBoost + 0.65 * introTip), 0.0, 0.88));
 
   if (uGrain > 0.001) {
     float g = (hash21(px + fract(uTime * 17.0) * 100.0) - 0.5) * uGrain;
-    finalCol += g * 0.45;
+    finalCol += g * 0.55;
   }
 
-  float alpha = clamp(alphaRaw * insideMask * uOpacity, 0.0, 0.96);
+  float alpha = clamp(alphaRaw * insideMask * uOpacity, 0.0, 0.98);
   fragColor = vec4(finalCol, alpha);
 }`;
 

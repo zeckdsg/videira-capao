@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
     shortCity: "CAPÃO DA CANOA",
     fullName: "Videira Capão",
     watermark: "videira capão",
-    tagline: "Nosso encargo é edificar uma igreja de vencedores.",
+    tagline: "Nosso encargo é edificar uma igreja de vencedores. Onde cada membro é um sacerdote e cada casa uma extensão da igreja. Conquistando assim nossa geração para Cristo através de células que se multiplicam.",
   },
   contact: {
     addressLine1: "Av. Central, 1349",

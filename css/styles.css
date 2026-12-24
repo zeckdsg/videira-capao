@@ -955,7 +955,7 @@ button, input, textarea, select { font-family: inherit; }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: 5fr 2fr 2fr 3fr; } }
 .footer-logo-lockup { display: inline-flex; align-items: center; gap: 0.9rem; }
 .footer-logo { height: 2.75rem; width: auto; object-fit: contain; }
-.footer-tagline { margin-top: 1.35rem; max-width: 24rem; font-size: 1.12rem; font-weight: 400; line-height: 1.5; color: #515975; }
+.footer-tagline { margin-top: 1.25rem; max-width: 26rem; font-size: 0.94rem; font-weight: 400; line-height: 1.65; color: #515975; }
 .footer-socials { margin-top: 1.6rem; display: flex; gap: 0.5rem; }
 .footer-social-btn {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9999px;

@@ -1,12 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
  * FRAME BORDER — WebGL2 SDF Luminous Perimeter Engine (React Bits Pro style)
- * Features:
- *   • Top-center symmetric border draw-in intro + inner glow bloom
- *   • Flowing procedural FBM noise along the rounded-box perimeter
- *   • Official Videira Capão palette (#4CB270 · #4DBBB7 · #54A7DD · #5D267B)
- *   • Interactive hover speed-up + edge proximity boost
- *   • Stackable twin shockwave pulses on click (pulse(x, y))
- *   • Subtle film grain + prefers-reduced-motion static crisp frame
+ * Compatível 100% com todos os navegadores/GPUs (premultipliedAlpha: true,
+ * fundo dark navy #0C0F24 composto no próprio shader + escala normalizada por DPR)
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -28,6 +23,7 @@ in vec2 vUv;
 out vec4 fragColor;
 
 uniform vec2 uRes;
+uniform float uDpr;
 uniform float uRadius;
 uniform float uTime;
 uniform float uIntro;
@@ -38,7 +34,7 @@ uniform vec2 uPointer;
 uniform float uHover;
 uniform vec4 uPulses[${MAX_PULSES}]; // x=originU, y=ageSec, z=active(0|1), w=unused
 
-// Rounded box SDF (negative inside, 0 on border, positive outside)
+// Rounded box SDF (negativo dentro, 0 na borda, positivo fora)
 float sdRoundedBox(vec2 p, vec2 b, float r) {
   vec2 q = abs(p) - b + r;
   return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
@@ -74,10 +70,10 @@ float fbm(vec2 p) {
 
 // Paleta oficial Videira Capão luminosa para fundo dark
 vec3 videiraPalette(float t) {
-  vec3 cGreen  = vec3(0.32, 0.78, 0.49); // #4CB270 luminoso
-  vec3 cTeal   = vec3(0.31, 0.82, 0.78); // #4DBBB7 luminoso
-  vec3 cBlue   = vec3(0.35, 0.72, 0.94); // #54A7DD luminoso
-  vec3 cPurple = vec3(0.62, 0.34, 0.88); // Roxo Videira luminoso no dark
+  vec3 cGreen  = vec3(0.30, 0.76, 0.48); // #4CB270
+  vec3 cTeal   = vec3(0.30, 0.80, 0.76); // #4DBBB7
+  vec3 cBlue   = vec3(0.34, 0.69, 0.92); // #54A7DD
+  vec3 cPurple = vec3(0.58, 0.30, 0.84); // Roxo Videira luminoso
   float x = fract(t) * 4.0;
   if (x < 1.0) return mix(cGreen, cTeal, smoothstep(0.0, 1.0, x));
   if (x < 2.0) return mix(cTeal, cBlue, smoothstep(0.0, 1.0, x - 1.0));
@@ -95,30 +91,37 @@ void main() {
   vec2 halfSize = uRes * 0.5;
   vec2 p = px - halfSize;
 
-  float inset = 1.5;
+  float dprSafe = max(uDpr, 1.0);
+  float inset = 1.5 * dprSafe;
   float d = sdRoundedBox(p, halfSize - inset, max(4.0, uRadius - inset));
 
   // Tudo estritamente dentro da borda arredondada
-  float insideMask = smoothstep(1.25, -0.5, d);
+  float insideMask = smoothstep(1.25 * dprSafe, -0.5 * dprSafe, d);
   if (insideMask <= 0.001) {
     fragColor = vec4(0.0);
     return;
   }
 
+  // Fundo dark navy oficial (#0C0F24) composto diretamente no shader (imune a bugs de alpha)
+  float topLight = exp(-pow(length((vUv - vec2(0.5, 0.96)) * vec2(1.05, 1.85)), 2.0));
+  vec3 baseDark = mix(vec3(0.035, 0.043, 0.105), vec3(0.082, 0.102, 0.230), topLight);
+
   // Coordenada angular a partir do centro-topo (0 no topo, 0.5 na base)
-  float ang = atan(p.x, p.y); // em vUv, y=1 é topo! Então p.y > 0 no topo
+  float ang = atan(p.x, p.y);
   float u = fract(ang / 6.28318530718);
-  float sym = abs(ang) / 3.14159265359; // 0 no topo, 1 na base
+  float sym = abs(ang) / 3.14159265359;
 
   // Intro: desenha simetricamente do centro-topo para a base
   float drawEdge = smoothstep(uIntro + 0.04, uIntro - 0.06, sym);
-  float introTip = exp(-pow((sym - uIntro) * 18.0, 2.0)) * smoothstep(0.99, 0.82, uIntro) * smoothstep(0.01, 0.08, uIntro);
+  float introTip = exp(-pow((sym - uIntro) * 18.0, 2.0))
+    * smoothstep(0.99, 0.82, uIntro)
+    * smoothstep(0.01, 0.08, uIntro);
 
-  // Flowing noise orgânico ao longo do perímetro (sem costura usando cos/sin)
+  // Flowing noise orgânico ao longo do perímetro
   vec2 ringCoord = vec2(cos(ang), sin(ang));
   float flow1 = fbm(ringCoord * 2.4 + vec2(uTime * 0.42, -uTime * 0.28));
   float flow2 = fbm(ringCoord * 4.8 - vec2(uTime * 0.65, uTime * 0.36));
-  float energy = 0.52 + 0.65 * flow1 + 0.38 * flow2;
+  float energy = 0.52 + 0.62 * flow1 + 0.34 * flow2;
 
   // Pulsos gêmeos empilháveis no clique
   float pulseBoost = 0.0;
@@ -126,7 +129,7 @@ void main() {
     vec4 pl = uPulses[i];
     if (pl.z > 0.5) {
       float age = pl.y;
-      float travel = age * 0.72; // velocidade em voltas/seg
+      float travel = age * 0.72;
       float fade = exp(-age * 1.55) * smoothstep(0.0, 0.05, age);
       float wA = exp(-pow(wrapDist(u, fract(pl.x + travel)) * 18.0, 2.0));
       float wB = exp(-pow(wrapDist(u, fract(pl.x - travel)) * 18.0, 2.0));
@@ -142,30 +145,39 @@ void main() {
   vec3 col = videiraPalette(u * 1.0 + uTime * 0.07 + flow1 * 0.22);
   vec3 hotWhite = vec3(0.92, 0.98, 1.0);
 
-  float distIn = max(-d, 0.0);
+  // Distância em CSS pixels (consistente em 1x, 1.25x, 1.5x e 2x Retina!)
+  float distCss = max(-d, 0.0) / dprSafe;
+  float lineCss = max(1.2, uLineW / dprSafe);
 
-  // Camadas de luz: linha nítida + brilho médio + inner glow atmosférico no fundo dark
   float crispLine = exp(-pow(abs(d) / max(1.3, uLineW), 1.45));
-  float tightGlow = exp(-distIn / (18.0 + flow1 * 10.0)) * 0.56;
-  float midGlow   = exp(-distIn / (68.0 + flow2 * 28.0)) * 0.28;
-  float innerWash = exp(-distIn / 170.0) * 0.12;
+  float tightGlow = exp(-distCss / (16.0 + flow1 * 8.0)) * 0.52;
+  float midGlow   = exp(-distCss / (58.0 + flow2 * 22.0)) * 0.24;
+  float innerWash = exp(-distCss / 125.0) * 0.08;
 
   float totalEnergy = (energy + ptrBoost + pulseBoost) * drawEdge;
-  float alphaRaw =
-      crispLine * (1.0 + pulseBoost * 0.65 + ptrBoost * 0.4) * drawEdge
-    + tightGlow * totalEnergy * 0.82
-    + midGlow * (0.72 + 0.45 * flow1 + pulseBoost * 0.65) * smoothstep(0.15, 1.0, uIntro)
-    + innerWash * smoothstep(0.25, 1.0, uIntro);
+  float borderIntensity = clamp(
+      crispLine * (1.0 + pulseBoost * 0.6 + ptrBoost * 0.35) * drawEdge
+    + tightGlow * totalEnergy * 0.75
+    + midGlow * (0.7 + 0.45 * flow1 + pulseBoost * 0.55) * smoothstep(0.15, 1.0, uIntro)
+    + innerWash * smoothstep(0.25, 1.0, uIntro),
+    0.0,
+    1.2
+  ) * uOpacity;
 
-  vec3 finalCol = mix(col, hotWhite, clamp(crispLine * (0.34 + 0.26 * flow2 + 0.48 * pulseBoost + 0.65 * introTip), 0.0, 0.88));
+  vec3 lightCol = mix(col, hotWhite, clamp(crispLine * (0.32 + 0.24 * flow2 + 0.48 * pulseBoost + 0.65 * introTip), 0.0, 0.88));
+
+  // Composição física limpa: centro sempre dark navy profundo, luz concentrada nas bordas
+  vec3 outRgb = baseDark + lightCol * borderIntensity * 0.88;
+  outRgb = mix(outRgb, lightCol, clamp(crispLine * drawEdge * uOpacity * 0.85, 0.0, 0.92));
 
   if (uGrain > 0.001) {
     float g = (hash21(px + fract(uTime * 17.0) * 100.0) - 0.5) * uGrain;
-    finalCol += g * 0.55;
+    outRgb += g * 0.35;
   }
 
-  float alpha = clamp(alphaRaw * insideMask * uOpacity, 0.0, 0.98);
-  fragColor = vec4(finalCol, alpha);
+  outRgb = clamp(outRgb, 0.0, 1.0);
+  // Premultiplied alpha padrão WebGL (premultipliedAlpha: true)
+  fragColor = vec4(outRgb * insideMask, insideMask);
 }`;
 
   function compile(gl, type, src) {
@@ -184,7 +196,7 @@ void main() {
     const canvas = root.querySelector('.frame-border-canvas');
     if (!canvas) return;
 
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: false });
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
     if (!gl) {
       root.classList.add('is-fallback');
       return;
@@ -215,6 +227,7 @@ void main() {
 
     const loc = {
       res: gl.getUniformLocation(prog, 'uRes'),
+      dpr: gl.getUniformLocation(prog, 'uDpr'),
       radius: gl.getUniformLocation(prog, 'uRadius'),
       time: gl.getUniformLocation(prog, 'uTime'),
       intro: gl.getUniformLocation(prog, 'uIntro'),
@@ -262,6 +275,7 @@ void main() {
       radiusPx = (parseFloat(cs.borderTopLeftRadius) || 36) * dpr;
       gl.viewport(0, 0, w, h);
       gl.uniform2f(loc.res, w, h);
+      gl.uniform1f(loc.dpr, dpr);
       gl.uniform1f(loc.radius, radiusPx);
       gl.uniform1f(loc.lineW, lineWBase * dpr);
       gl.uniform1f(loc.grain, grain);
@@ -274,7 +288,6 @@ void main() {
       const rect = root.getBoundingClientRect();
       const x = clientX !== undefined ? clientX - rect.left : rect.width * 0.5;
       const y = clientY !== undefined ? clientY - rect.top : 0;
-      // Coordenada angular igual ao shader (y invertido porque WebGL vUv.y=1 no topo)
       const px = x - rect.width * 0.5;
       const py = rect.height * 0.5 - y;
       const ang = Math.atan2(px, py);
@@ -350,7 +363,6 @@ void main() {
     );
     io.observe(root);
 
-    // Interações: hover speed-up + click twin pulses
     root.addEventListener(
       'pointermove',
       (e) => {
@@ -368,7 +380,6 @@ void main() {
       triggerPulse(e.clientX, e.clientY);
     });
 
-    // API pública compatível com ref methods do Frame Border
     root.frameBorder = {
       pulse: (x, y) => triggerPulse(x, y),
       replay: () => {
